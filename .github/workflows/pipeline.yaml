@@ -1,25 +1,25 @@
-name:CI pipeline
+name: CI pipeline
 
 on:
- push:
-  branches:[main]
+  push:
+    branches:
+      - main
 
 jobs:
- build:
-  run-on:ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-steps:
-  -name:checkout_code
-    uses:actions/checkout@v5
-  -name:set up node.js
-    uses:actions/setup-node@v3
-    with:
-      node-version:16
-  -name:install dependaencies
-   run:npm install
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  -name:Run tests
-  rund:npm test
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 16
 
+      - name: Install dependencies
+        run: npm install
 
-
+      - name: Run tests
+        run: npm test
